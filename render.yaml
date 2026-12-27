@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ba-sample-landing
+    runtime: node
+    plan: free
+    region: ohio # same region as the Neon database (us-east-2)
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false # entered in the Render dashboard, never committed

@@ -11,6 +11,14 @@ Vue 3 (Vite) frontend, Node.js (Express) backend, PostgreSQL for form submission
 
 Submissions are in the Database tool: `SELECT * FROM contacts ORDER BY created_at DESC;`
 
+## Put it on Render
+1. Push this repo to GitHub, including `render.yaml`, on the branch Render will deploy (`main`).
+2. In Render, choose **New > Blueprint** and pick the repo.
+3. When asked for `DATABASE_URL`, paste the pooled connection string of the Neon `production` branch (Neon Console > Connect).
+4. Apply. The `contacts` table is created on first start.
+
+The free plan sleeps when idle, so the first visit after a pause is slow.
+
 ## Run locally
     npm install
     cp -n .env.example .env   # then set DATABASE_URL if you want a real database
