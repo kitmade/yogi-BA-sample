@@ -3,3 +3,6 @@ dist/
 .env
 .DS_Store
 replit-import.zip
+.env.*
+!.env.example
+.neon
