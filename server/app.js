@@ -5,7 +5,7 @@ import { validateContact } from './validate.js';
 export function createApp(store) {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 1); // Replit sits behind a proxy
+  app.set('trust proxy', 1); // the host (Render, Replit) sits behind a proxy
 
   const limiter = rateLimit({
     windowMs: 10 * 60 * 1000,

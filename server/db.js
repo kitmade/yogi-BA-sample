@@ -1,11 +1,11 @@
 import pg from 'pg';
 
-// With DATABASE_URL (set by Replit's database) entries are stored in PostgreSQL.
+// With DATABASE_URL, entries are stored in PostgreSQL.
 // Without it, development keeps them in memory; production refuses to start.
 export async function createStore(url, { production = false } = {}) {
   if (!url) {
     if (production) {
-      throw new Error('DATABASE_URL is not set. Add a PostgreSQL database in Replit first.');
+      throw new Error('DATABASE_URL is not set. Set it to your PostgreSQL connection string.');
     }
     console.warn('DATABASE_URL is not set: submissions are kept in memory and lost on restart.');
     const rows = [];
